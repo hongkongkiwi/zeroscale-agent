@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "zeroscale-heartbeat",
+  "type": "object",
+  "required": ["agent_id", "agent_version", "ts"],
+  "additionalProperties": false,
+  "properties": {
+    "agent_id": { "type": "string", "minLength": 1 },
+    "agent_version": { "type": "string", "minLength": 1 },
+    "ts": { "type": "string", "minLength": 1 }
+  }
+}

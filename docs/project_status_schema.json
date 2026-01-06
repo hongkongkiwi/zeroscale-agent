@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "zeroscale-project-status",
+  "type": "object",
+  "required": ["id", "kind", "applied", "state", "message", "last_applied_ts", "detail"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "kind": { "type": "string", "minLength": 1 },
+    "applied": { "type": "boolean" },
+    "state": { "type": "string", "minLength": 1 },
+    "message": { "type": "string" },
+    "last_applied_ts": { "type": "string", "minLength": 1 },
+    "detail": { "type": ["object", "null"] }
+  }
+}

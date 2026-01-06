@@ -1,0 +1,22 @@
+{
+  "profile": "iot",
+  "poll_interval_secs": 60,
+  "reconnect_backoff_max_secs": 300,
+  "status_batching": true,
+  "offline_queue_max": 100,
+  "features": {
+    "https_control_enabled": false,
+    "reverse_tunnel_enabled": false,
+    "exec_enabled": false,
+    "log_stream_enabled": false
+  },
+  "limits": {
+    "max_containers": 10,
+    "max_mounts": 8,
+    "max_ports": 10
+  },
+  "paths": {
+    "state_dir": "/var/lib/zeroscale-agent",
+    "tmp_secrets_dir": "/run/zeroscale-agent/tmp"
+  }
+}

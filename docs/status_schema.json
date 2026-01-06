@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "zeroscale-status-update",
+  "type": "object",
+  "required": ["agent_id", "agent_version", "ts", "system"],
+  "additionalProperties": false,
+  "properties": {
+    "agent_id": { "type": "string", "minLength": 1 },
+    "agent_version": { "type": "string", "minLength": 1 },
+    "ts": { "type": "string", "minLength": 1 },
+    "system": { "type": "object" }
+  }
+}

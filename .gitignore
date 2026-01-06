@@ -1,0 +1,14 @@
+/target/
+/dist/
+/.env
+*.log
+*.tmp
+.DS_Store
+.idea/
+.vscode/
+
+# packaging artifacts
+*.deb
+*.rpm
+*.apk
+*.tar.gz

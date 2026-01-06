@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "zeroscale-audit-event",
+  "type": "object",
+  "required": ["ts", "project_id", "kind", "action", "outcome", "message"],
+  "additionalProperties": false,
+  "properties": {
+    "ts": { "type": "string", "minLength": 1 },
+    "project_id": { "type": "string", "minLength": 1 },
+    "kind": { "type": "string", "minLength": 1 },
+    "action": { "type": "string", "minLength": 1 },
+    "outcome": { "type": "string", "minLength": 1 },
+    "message": { "type": "string" }
+  }
+}

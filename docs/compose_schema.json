@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Zeroscale Compose Spec",
+  "type": "object",
+  "required": ["services"],
+  "additionalProperties": false,
+  "properties": {
+    "services": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["image"],
+        "additionalProperties": false,
+        "properties": {
+          "image": { "type": "string", "minLength": 1 },
+          "environment": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "ports": {
+            "type": "array",
+            "items": { "type": "string" },
+            "maxItems": 20
+          },
+          "volumes": {
+            "type": "array",
+            "items": { "type": "string" },
+            "maxItems": 16
+          },
+          "networks": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "restart": {
+            "type": "string",
+            "enum": ["no", "always", "on-failure", "unless-stopped"]
+          },
+          "depends_on": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "healthcheck": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "test": { "type": "array", "items": { "type": "string" } },
+              "interval": { "type": "string" },
+              "timeout": { "type": "string" },
+              "retries": { "type": "integer", "minimum": 1 },
+              "start_period": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "networks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "driver": { "type": "string" }
+        }
+      }
+    },
+    "volumes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "driver": { "type": "string" }
+        }
+      }
+    }
+  }
+}
